@@ -1,0 +1,41 @@
+Livestream Recorder saves a live HLS stream while you watch it in Chrome.
+
+Many live players load a video as small pieces, then stitch those pieces together with a playlist file. This extension keeps a copy of those pieces on your computer and maintains one playlist you can open later.
+
+WHAT IT DOES
+- Watches the current tab for an HLS live stream (.m3u8).
+- Saves each video chunk as the page loads it.
+- Updates a single playlist file so the recording stays in the right order.
+- Lets you stop recording and finish the playlist for later playback.
+
+HOW TO USE IT
+1. Install the extension and click its icon in the Chrome toolbar.
+2. Choose a folder where recordings should be saved.
+3. Leave Auto-record on.
+4. Open a page with a live HLS player and start watching.
+5. Open the extension again to see how many chunks have been saved.
+6. When you are done, click “Stop and finalize playlist”.
+
+WHAT YOU GET
+Each recording is stored in its own folder, named with the site and the time you started watching. Inside that folder you will find:
+- chunks: the saved video pieces
+- index.m3u8: one playlist that lists those pieces in order
+
+To watch the recording later, open index.m3u8 in a player that supports HLS playlists, such as VLC.
+
+WHY PEOPLE USE IT
+- Keep a personal copy of a live event you are already watching
+- Review a stream after it ends
+- Save the parts that actually loaded in your browser, without a separate download tool
+
+PRIVACY
+Recordings are written to the folder you choose on your own computer. Livestream Recorder does not upload your videos to an online account.
+
+GOOD TO KNOW
+- Choose a save folder before playback starts. Chrome asks you to confirm folder access.
+- After you restart Chrome, you may need to click “Re-enable folder access” in the extension popup.
+- Auto-record can be turned off at any time from the popup.
+- Some streams are protected by DRM. Those recordings usually will not play back.
+- Please save only streams you have the right to keep.
+
+Livestream Recorder is made for everyday viewing: pick a folder, watch the stream, and keep a replayable copy on your computer.

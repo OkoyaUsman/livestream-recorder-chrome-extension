@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Livestream Recorder</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="dot" id="recDot"></span>
+        <div>
+          <h1>Livestream Recorder</h1>
+          <p>Saves each played HLS chunk and keeps one replayable playlist.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <div>
+          <strong>Auto-record</strong>
+          <p class="muted">Capture streams as the page loads them.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enabledToggle" />
+          <span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <div>
+          <strong>Save folder</strong>
+          <p class="muted" id="folderLabel">No folder selected</p>
+        </div>
+        <button id="chooseFolder" type="button">Choose</button>
+      </div>
+      <button id="reauthFolder" class="secondary hidden" type="button">Re-enable folder access</button>
+    </section>
+
+    <section class="card" id="statusCard">
+      <strong>Current tab</strong>
+      <p class="muted" id="statusText">Open a page with an .m3u8 live stream.</p>
+      <dl>
+        <div><dt>Chunks</dt><dd id="chunkCount">0</dd></div>
+        <div><dt>Saved</dt><dd id="byteCount">0 B</dd></div>
+        <div><dt>Playlist</dt><dd id="playlistPath">—</dd></div>
+      </dl>
+      <p class="error hidden" id="errorText"></p>
+      <button id="stopButton" class="danger" type="button">Stop and finalize playlist</button>
+    </section>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

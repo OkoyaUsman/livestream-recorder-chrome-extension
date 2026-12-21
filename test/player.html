@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HLS recorder test player</title>
+    <style>
+      body { font-family: sans-serif; background: #111; color: #eee; padding: 24px; }
+      video { width: min(960px, 100%); background: #000; }
+      code { color: #9cdcfe; }
+    </style>
+  </head>
+  <body>
+    <h1>HLS recorder test player</h1>
+    <p>JS player path uses hls.js. Native path sets the video <code>src</code> to the playlist.</p>
+    <p>
+      <button id="jsPlay" type="button">Play with hls.js</button>
+      <button id="nativePlay" type="button">Play native HLS</button>
+    </p>
+    <video id="video" controls muted autoplay playsinline></video>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
+    <script>
+      const SRC = "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8";
+      const video = document.getElementById("video");
+
+      document.getElementById("jsPlay").onclick = () => {
+        if (window.Hls && Hls.isSupported()) {
+          const hls = new Hls();
+          hls.loadSource(SRC);
+          hls.attachMedia(video);
+        } else {
+          video.src = SRC;
+        }
+      };
+
+      document.getElementById("nativePlay").onclick = () => {
+        video.src = SRC;
+      };
+    </script>
+  </body>
+</html>

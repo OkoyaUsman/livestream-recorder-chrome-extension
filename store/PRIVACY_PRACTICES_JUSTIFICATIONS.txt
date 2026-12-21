@@ -1,0 +1,32 @@
+Chrome Web Store privacy practices justifications
+Paste each block into the matching field on the Privacy practices tab.
+
+============================================================
+Host permission
+============================================================
+Livestream Recorder needs access to http and https pages because a live HLS stream can appear on any website the user visits. The extension uses this access only to detect .m3u8 playlists and the matching video chunks on the current tab, then save those chunks to the folder the user chose. It does not collect browsing history or send page content to a remote server.
+
+============================================================
+offscreen
+============================================================
+The offscreen document is required because Manifest V3 service workers cannot write files with the File System Access API. After the user picks a save folder, the offscreen document writes each captured stream chunk and the replay playlist into that local folder.
+
+============================================================
+storage
+============================================================
+storage is used to remember the user's local settings: whether auto-record is on, and the name of the folder they selected. It also keeps the current recording status, such as chunk count and playlist progress, so the popup can show accurate information. No personal account data is stored.
+
+============================================================
+tabs
+============================================================
+tabs is used to identify the active tab, show recording status for that tab in the popup, apply the auto-record setting to open tabs, and finish the playlist when the user leaves or closes the tab. The extension does not use tab access to build a browsing profile.
+
+============================================================
+unlimitedStorage
+============================================================
+unlimitedStorage is used because a long live recording can produce a large amount of local session metadata, including the list of saved chunks and playlist entries. This keeps an in-progress recording from failing when Chrome's default storage quota is reached. The video files themselves are saved to the user's chosen folder.
+
+============================================================
+webRequest
+============================================================
+webRequest is used to notice when the browser loads HLS playlist and video chunk requests, including streams that Chrome plays natively and that page JavaScript cannot see. The extension uses those completed requests only to save the same media the user is watching. It does not block, redirect, or modify network traffic.
