@@ -22,7 +22,16 @@ ChosenFolder/
 
 Open `index.m3u8` in VLC, ffplay, or another HLS player to replay the saved stream.
 
+## Install from the Chrome Web Store
+
+1. Open the [Livestream Recorder listing](https://chromewebstore.google.com/detail/livestream-recorder/jhobplakifegnbibdpbimfcabeajimaf).
+2. Click **Add to Chrome**, then confirm **Add extension**.
+3. Click the extension icon, choose a save folder, and allow write access.
+4. Leave **Auto-record** on, then open a page with an HLS live stream.
+
 ## Install locally
+
+Use this only if you are developing or testing an unpacked build.
 
 1. Open `chrome://extensions`.
 2. Enable **Developer mode**.
